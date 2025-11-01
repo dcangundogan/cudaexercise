@@ -6,13 +6,14 @@
 
 
 
-__global__ void addKernel(int *c, const int *a, const int *b)
+__global__ void test01()
 {
-    
+    printf("Thread ID: %d Block ID: %d \n", threadIdx.x, blockIdx.x);
 }
 
 int main()
 {
+	test01 << <1, 4 >> > (); //num of blocks num of threads per block
    
 
     return 0;
